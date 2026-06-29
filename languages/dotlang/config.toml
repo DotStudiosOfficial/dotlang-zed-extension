@@ -1,0 +1,4 @@
+name = "dotlang"
+grammar = "dotlang"
+path_suffixes = ["dt"]
+line_comments = ["//"]

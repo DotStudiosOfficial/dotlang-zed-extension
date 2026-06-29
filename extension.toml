@@ -1,0 +1,11 @@
+id = "dotlang"
+name = "dotlang"
+version = "0.0.1"
+schema_version = 1
+authors = ["Dot Studios"]
+description = "Highlighting for DotLang"
+repository = "https://github.com/DotStudiosOfficial/dotlang-zed-extension"
+
+[grammars.dotlang]
+repository = "https://github.com/DotStudiosOfficial/dotlang-tree-sitter" 
+commit = "main"

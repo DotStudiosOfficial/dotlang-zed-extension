@@ -1,0 +1,46 @@
+// ==========================================
+// Dotlang - Syntax Highlighter Stress Test
+// ==========================================
+
+// 1. Type Aliasing e Tipi Primitivi
+type name_str = @stack string<64>;
+type buffer   = mut @heap [256]u8;
+
+type test = @heap Array<mut @stack string<128>, 16>;
+
+// 2. Funzione con Borrowing e Reference Mutabili
+fn process_buffer(buf: &mut buffer, name: name_str) -> i32 {
+    let mut counter: i32 = 0;
+    
+    // 3. Costrutti di Loop (Do-While)
+    do {
+        buf[counter] = name[0];
+        counter = counter + 1;
+    } while (counter < 64);
+
+    return counter;
+}
+
+// 4. Entry Point (Main)
+fn main() -> void {
+    // Allocazione esplicita su heap (Il tipo è un alias)
+    const my_buf: buffer = @heap [256]u8; 
+    
+    // Allocazione implicita su stack (Costante testuale)
+    const app_name: name_str = "Dotlang Compiler v0.1";
+
+    // Costrutti Condizionali
+    if (app_name == "Dotlang Compiler v0.1") {
+        
+        // Chiamata di funzione passando una reference mutabile (&mut)
+        let result: i32 = process_buffer(&mut my_buf, app_name);
+        
+    } else {
+        // Shadowing e array vuoto
+        let fallback: @stack [16]u8 = [];
+    }
+    
+    // 5. Il "Mostro" (Syntax check dei sigilli annidati)
+    // Verifica che il parser non impazzisca con i generici e le @
+    const matrix: @heap [16]mut @stack string<128> = [];
+}
